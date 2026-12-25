@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html,
+  body {
+    min-height: 100%;
+  }
+  body {
+    background-color: #0a0d12;
+    background-image:
+      radial-gradient(ellipse at top, rgba(225, 6, 0, 0.07), transparent 55%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 6px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 6px);
+    background-attachment: fixed;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    opacity: 0.4;
+  }
+  ::selection {
+    background: rgba(34, 211, 238, 0.35);
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-carbon-700/80 bg-carbon-850/90 shadow-panel backdrop-blur-sm;
+  }
+  .panel-header {
+    @apply flex items-center justify-between gap-2 border-b border-carbon-700/70 px-4 py-2.5;
+  }
+  .panel-title {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-carbon-300;
+  }
+  .num {
+    @apply font-mono tabular-nums;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-carbon-600 bg-carbon-750 px-2.5 py-1.5 text-xs font-medium text-carbon-100 transition hover:border-carbon-400 hover:bg-carbon-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-stratA/60 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply border-apex/70 bg-apex/90 text-white hover:border-apex hover:bg-apex;
+  }
+  .input {
+    @apply w-full rounded-md border border-carbon-600 bg-carbon-900 px-2 py-1 text-sm text-carbon-100 placeholder:text-carbon-400 focus:border-stratA/70 focus:outline-none focus:ring-1 focus:ring-stratA/40;
+  }
+  .label {
+    @apply text-[10px] font-semibold uppercase tracking-wider text-carbon-400;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider;
+  }
+  input[type='range'].slider {
+    @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-carbon-600;
+  }
+  input[type='range'].slider::-webkit-slider-thumb {
+    @apply h-3.5 w-3.5 appearance-none rounded-full border-2 border-carbon-900 bg-carbon-100 shadow;
+  }
+  input[type='range'].slider::-moz-range-thumb {
+    @apply h-3.5 w-3.5 rounded-full border-2 border-carbon-900 bg-carbon-100;
+  }
+}
